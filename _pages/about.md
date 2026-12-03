@@ -29,6 +29,6 @@ I am particularly interested in protein fitness landscapes, mutational epistasis
 
 - **[Dec. 2026]** Cerebra-Epistasis is featured in [Biohub's ESMC Community Showcase](https://docs.biohub.ai/community/esm-community-showcase/esmc#esmc-structure-prediction)!
 - **[Nov. 2026]** RADAR is under revision at *Briefings in Bioinformatics*.
-- **[Sep. 2026]** Cerebra-Epistasis is now available on [bioRxiv](https://doi.org/10.64898/2026.09.24.753701) ↗.
+- **[Sep. 2026]** Cerebra-Epistasis is now available on [bioRxiv](https://doi.org/10.64898/2026.09.24.753701).
 - **[2026]** MetaAI is under review at *Nature Microbiology*.
-- **[Sep. 2025]** CAPE was accepted at [*NeurIPS 2025*](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html) ↗!
+- **[Sep. 2025]** CAPE was accepted at [*NeurIPS 2025*](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html)!
