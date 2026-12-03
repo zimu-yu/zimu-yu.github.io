@@ -25,9 +25,10 @@ I am always happy to talk about related research. Please feel free to reach out 
 
 I am particularly interested in protein fitness landscapes, mutational epistasis, protein variant effect prediction, and protein engineering. More broadly, I am interested in statistical machine learning and AI for biological and scientific problems.
 
-## Recent updates
+## News
 
-- **2026** — Cerebra-Epistasis is under review at *Nature Methods*.
-- **2026** — RADAR is under revision at *Briefings in Bioinformatics*.
-- **2026** — MetaAI is under review at *Nature Microbiology*.
-- **2025** — CAPE was accepted to NeurIPS 2025.
+- **[Dec. 2026]** Excited to see **Cerebra-Epistasis** featured in [Biohub's ESMC Community Showcase](https://docs.biohub.ai/community/esm-community-showcase/esmc?utm_source=chatgpt.com#esmc-structure-prediction)!
+- **[Nov. 2026]** RADAR is under revision at *Briefings in Bioinformatics*.
+- **[Sep. 2026]** Cerebra-Epistasis is now available on [bioRxiv](https://doi.org/10.64898/2026.09.24.753701) ↗.
+- **[2026]** MetaAI is under review at *Nature Microbiology*.
+- **[Sep. 2025]** CAPE was accepted at [*NeurIPS 2025*](https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html) ↗!
