@@ -39,10 +39,8 @@ article{grid-template-columns:clamp(185px,19vw,236px) 1fr}
 @media(max-width:920px){article{grid-template-columns:165px 1fr}}
 @media(max-width:730px){.thumb{max-width:310px;margin:15px auto 16px}}
 [data-view]{border:0;background:none;font:inherit;padding:0;color:var(--blue);cursor:pointer}
-nav [data-view]{color:white;font-size:15px;font-weight:bold;margin-bottom:3px}
-nav [data-view]:hover,.entry [data-view]:hover{text-decoration:underline;text-underline-offset:4px}
-.actions [data-view]{color:#152653;border:1px solid #45547b;padding:1px 8px;font-size:13px}
-.actions [data-view]:hover{background:var(--navy);color:white}
+
+.entry [data-view]:hover{text-decoration:underline;text-underline-offset:4px}
 html:has(dialog[open]){overflow:hidden}
 #panel{width:min(990px,94vw);max-height:90dvh;color:inherit;border-radius:10px;border-top:5px solid var(--navy);box-shadow:0 16px 80px #080b353b}
 #panel .close{margin:12px 12px -46px 0;top:12px}
@@ -54,11 +52,13 @@ html:has(dialog[open]){overflow:hidden}
 #panel img{width:100%;height:auto}
 .status{border-top:1px solid #dddfea;margin-top:18px;padding-top:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px}
 .status p{margin:0}.status a{font-weight:bold}
-.library li{margin-bottom:9px}.library ul{padding-left:20px}
-#panel .library h3{color:var(--navy);margin:24px 0 8px}
-@media(max-width:730px){.detail{display:flex;flex-direction:column;gap:16px}.diagram img{max-height:32vh;object-fit:contain}#detail-body{padding:22px 18px}#panel h2{font-size:23px}#panel h3{font-size:17px}nav [data-view]{font-size:14px}}
+
+
+@media(max-width:730px){.detail{display:flex;flex-direction:column;gap:16px}.diagram img{max-height:32vh;object-fit:contain}#detail-body{padding:22px 18px}#panel h2{font-size:23px}#panel h3{font-size:17px}}
+article h3 [data-view]{display:block;text-align:left;color:#12396a;font:inherit}
+article h3 [data-view]:is(:hover,:focus-visible){color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 </style></head><body><canvas aria-hidden="true"></canvas>
-<header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a><button data-view="resources">Resources</button></nav></header>
+<header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
 <main><aside><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
 <div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
@@ -67,7 +67,7 @@ html:has(dialog[open]){overflow:hidden}
 <p>I use <strong>statistics and machine learning</strong> to study how mutations interact to shape protein function and how cells differ across samples. My research interests include protein fitness landscapes, mutational epistasis, protein engineering, and single-cell and multi-omics data analysis.</p>
 <p>I hope to pursue a Ph.D. at the intersection of statistics, machine learning, and computational biology. I’m always happy to <a href="mailto:yuzimu240@gmail.com">discuss related research</a>.</p></section>
 <section id="news"><h2>News</h2>{{ content | replace_first: '<ul>', '<ul class="news">' }}</section>
-<section id="publications"><h2>Publications</h2><p class="note">* Equal contribution.</p><article><button class="thumb cerebra-epistasis" aria-label="View full Cerebra-Epistasis figure"><img src="/images/research/cerebra-epistasis-overview.png" alt="Cerebra-Epistasis overview"><span class="badge">Under review</span></button><div><h3>From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</h3><p>Weizhe Wang<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Endi Yang, Ziyu Shi, Shize Yu, Jian Hu, Yunxin Xu, and Haipeng Gong</p><div><em><em>bioRxiv</em> preprint, 2026. Under review at <em>Nature Methods</em>.</em></div><div class="actions"><button data-view="cerebra-epistasis">Project</button><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a><a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a><a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></div></div></article><article><button class="thumb radar" aria-label="View full RADAR figure"><img src="/images/research/radar-overview.png" alt="RADAR overview"><span class="badge">Under revision</span></button><div><h3>RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</h3><p>Kaichen Xu<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Zhongkun Qu<sup>*</sup>, Kainan Liu, Yunxin Xu, Hao Wu, and Xiaobo Sun</p><div><em>Manuscript, 2026. Under revision at <em>Briefings in Bioinformatics</em>.</em></div><div class="actions"><button data-view="radar">Project</button><a href="https://github.com/Catchxu/RADAR">Code</a></div></div></article><article><button class="thumb metaai" aria-label="View full MetaAI figure"><img src="/images/research/metaai-figure1.png" alt="MetaAI overview"><span class="badge">Under review</span></button><div><h3>Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</h3><p>Wei Wang<sup>*</sup>, Shize Yu<sup>*</sup>, Yunhao Shen, <strong>Zimu Yu</strong>, Ziyu Shi, Gengjiang Liu, Da Shen, Donghan Li, Yajun Zhang, Yunxin Xu, Haipeng Gong, and Shuyi Zhang</p><div><em>Manuscript, 2026. Under review at <em>Nature Microbiology</em>.</em></div><div class="actions"><a href="https://github.com/xulab-research/MetaAI-research">Code</a></div></div></article><article><button class="thumb cape" aria-label="View full CAPE figure"><img src="/images/research/cape.png" alt="CAPE overview"><span class="badge">NeurIPS 2025</span></button><div><h3>Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</h3><p>Kaichen Xu<sup>*</sup>, Yihang Du, Mianpeng Liu, <strong>Zimu Yu</strong>, and Xiaobo Sun<sup>*</sup></p><div><em>In <em>Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS)</em>, 2025.</em></div><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a><a href="https://github.com/Catchxu/CAPE">Code</a></div></div></article></section>
+<section id="publications"><h2>Publications</h2><p class="note">* Equal contribution.</p><article><button class="thumb cerebra-epistasis" aria-label="View full Cerebra-Epistasis figure"><img src="/images/research/cerebra-epistasis-overview.png" alt="Cerebra-Epistasis overview"><span class="badge">Under review</span></button><div><h3><button data-view="cerebra-epistasis" aria-haspopup="dialog">From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</button></h3><p>Weizhe Wang<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Endi Yang, Ziyu Shi, Shize Yu, Jian Hu, Yunxin Xu, and Haipeng Gong</p><div><em><em>bioRxiv</em> preprint, 2026. Under review at <em>Nature Methods</em>.</em></div><div class="actions"><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a><a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a><a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></div></div></article><article><button class="thumb radar" aria-label="View full RADAR figure"><img src="/images/research/radar-overview.png" alt="RADAR overview"><span class="badge">Under revision</span></button><div><h3><button data-view="radar" aria-haspopup="dialog">RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</button></h3><p>Kaichen Xu<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Zhongkun Qu<sup>*</sup>, Kainan Liu, Yunxin Xu, Hao Wu, and Xiaobo Sun</p><div><em>Manuscript, 2026. Under revision at <em>Briefings in Bioinformatics</em>.</em></div><div class="actions"><a href="https://github.com/Catchxu/RADAR">Code</a></div></div></article><article><button class="thumb metaai" aria-label="View full MetaAI figure"><img src="/images/research/metaai-figure1.png" alt="MetaAI overview"><span class="badge">Under review</span></button><div><h3><button data-view="metaai" aria-haspopup="dialog">Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</button></h3><p>Wei Wang<sup>*</sup>, Shize Yu<sup>*</sup>, Yunhao Shen, <strong>Zimu Yu</strong>, Ziyu Shi, Gengjiang Liu, Da Shen, Donghan Li, Yajun Zhang, Yunxin Xu, Haipeng Gong, and Shuyi Zhang</p><div><em>Manuscript, 2026. Under review at <em>Nature Microbiology</em>.</em></div><div class="actions"><a href="https://github.com/xulab-research/MetaAI-research">Code</a></div></div></article><article><button class="thumb cape" aria-label="View full CAPE figure"><img src="/images/research/cape.png" alt="CAPE overview"><span class="badge">NeurIPS 2025</span></button><div><h3><button data-view="cape" aria-haspopup="dialog">Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</button></h3><p>Kaichen Xu<sup>*</sup>, Yihang Du, Mianpeng Liu, <strong>Zimu Yu</strong>, and Xiaobo Sun<sup>*</sup></p><div><em>In <em>Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS)</em>, 2025.</em></div><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a><a href="https://github.com/Catchxu/CAPE">Code</a></div></div></article></section>
 <section id="experience"><h2>Research Experience</h2>
 <div class="entry"><h3>Emory University <time>Jan 2026 – Present</time></h3><p>Research Assistant, Department of Human Genetics · Prof. Xiaobo Sun</p><button data-view="radar">RADAR</button> · Anomalous cell detection in single-cell omics</div>
 <div class="entry"><h3>Tsinghua University <time>Aug 2025 – Present</time></h3><p>Research Assistant, School of Life Sciences · Prof. Haipeng Gong</p><button data-view="cerebra-epistasis">Cerebra-Epistasis</button> · Protein fitness landscapes and mutational epistasis</div>
@@ -88,47 +88,13 @@ html:has(dialog[open]){overflow:hidden}
 <p>Across diverse assays, the model extrapolated from low-order measurements to unseen higher-order combinations and recovered experimentally observed epistatic patterns, including interactions between spatially close residues.</p>
 </div></div><div class="status"><p><strong>Status:</strong> bioRxiv preprint, 2026. Under review at Nature Methods.</p>
 <p><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a> · <a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a> · <a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></p>
-</div></template><template id="view-resources"><h2 id="panel-title">Resources</h2><div class="library">
-<p>A growing collection of books, documentation, and tools related to my research. The links point to official project pages or learning materials.</p>
-
-<h3 id="machine-learning">Machine learning</h3>
-
-<ul>
-  <li><a href="https://d2l.ai/">Dive into Deep Learning</a> — an interactive introduction to deep learning, combining mathematical explanations and code.</li>
-  <li><a href="https://probml.github.io/pml-book/">Probabilistic Machine Learning</a> — a reference for probabilistic modeling and machine learning.</li>
-  <li><a href="https://pytorch.org/docs/stable/index.html">PyTorch documentation</a> — reference documentation for models, tensors, and training workflows.</li>
-</ul>
-
-<h3 id="protein-modeling--engineering">Protein modeling &amp; engineering</h3>
-
-<ul>
-  <li><a href="https://proteingym.org/">ProteinGym</a> — resources for evaluating protein fitness prediction.</li>
-  <li><a href="https://github.com/facebookresearch/esm">ESM</a> — protein language models and associated tools.</li>
-  <li><a href="https://github.com/dauparas/ProteinMPNN">ProteinMPNN</a> — protein sequence design conditioned on structure.</li>
-  <li><a href="https://www.rosettacommons.org/">Rosetta</a> — software and resources for biomolecular modeling.</li>
-</ul>
-
-<h3 id="single-cell--computational-biology">Single-cell &amp; computational biology</h3>
-
-<ul>
-  <li><a href="https://scanpy.readthedocs.io/">Scanpy</a> — tools for analyzing single-cell gene expression data.</li>
-  <li><a href="https://scverse.org/">scverse</a> — an ecosystem of tools for single-cell analysis.</li>
-  <li><a href="https://biopython.org/">Biopython</a> — Python tools for biological computation.</li>
-</ul>
-
-<h3 id="mathematics--statistics">Mathematics &amp; statistics</h3>
-
-<p>Useful foundations for the topics above include linear algebra, probability, statistical inference, and optimization. I will add specific reading notes as this collection grows.</p>
-
-<h3 id="research-software">Research software</h3>
-
-<ul>
-  <li><a href="https://docs.python.org/3/">Python documentation</a> — language and standard-library reference.</li>
-  <li><a href="https://www.r-project.org/">R Project</a> — statistical computing and graphics.</li>
-  <li><a href="https://git-scm.com/doc">Git documentation</a> — version control and collaborative development.</li>
-</ul>
-
-</div></template><dialog id="panel" aria-labelledby="panel-title"><button class="close" aria-label="Close">×</button><div id="detail-body"></div></dialog><script>
+</div></template><template id="view-metaai"><h2 id="panel-title">MetaAI</h2><h3>Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</h3><div class="detail"><div><button class="diagram" aria-label="Enlarge figure"><img alt="MetaAI overview"></button></div><div><p>How well does a change in a protein sequence predict what a whole cell will produce? In yeast, we combined measurements from the CoEvo platform with MetaAI, a model that learns how protein sequence relates to the amount of a metabolite a cell produces.</p>
+    <p>Predicted and measured yields agreed closely across a range of more than 200-fold. The study also found that mutations far apart in the protein could act together, helping explain why the effects of individual mutations do not always predict their combined effect.</p></div></div><div class="status"><p><strong>Status:</strong> Manuscript under review at Nature Microbiology.</p>
+<p><a href="https://github.com/xulab-research/MetaAI-research">Code</a></p></div></template>
+<template id="view-cape"><h2 id="panel-title">CAPE</h2><h3>Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</h3><div class="detail"><div><button class="diagram" aria-label="Enlarge figure"><img alt="CAPE overview"></button></div><div><p>A transformer needs a way to represent relationships between features, but many datasets have no natural feature order. CAPE estimates a weighted graph of causal relationships and embeds it in hyperbolic space. It then converts the graph coordinates into rotary positional encodings for self-attention.</p>
+    <p>The analysis shows how the encodings attenuate attention with causal distance and remain robust to small changes in position. Tests on synthetic and real-world datasets showed that CAPE improved how transformers represent unordered features.</p></div></div><div class="status"><p><strong>Status:</strong> Published at NeurIPS 2025.</p>
+<p><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a> · <a href="https://github.com/Catchxu/CAPE">Code</a></p></div></template>
+<dialog id="panel" aria-labelledby="panel-title"><button class="close" aria-label="Close">×</button><div id="detail-body"></div></dialog><script>
 const d=document.querySelector('dialog'),img=d.querySelector('img');
 for(const b of document.querySelectorAll('button.thumb'))b.onclick=()=>{img.src=b.firstChild.src;img.alt=b.firstChild.alt;img.className='';d.showModal();d.scrollTo(0,0)};
 d.querySelector('button').onclick=()=>d.close();img.onclick=()=>img.classList.toggle('big');d.onclick=e=>{if(e.target===d)d.close()};
