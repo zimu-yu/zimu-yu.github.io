@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Zimu Yu | Computational Biology</title>
+<meta name="description" content="{{ page.description | escape }}"><link rel="canonical" href="{{ page.url | absolute_url }}"><link rel="icon" href="/images/favicon.svg">
+<style>
+@font-face{font-family:brands;src:url(/assets/webfonts/fa-brands-400.woff2)}
+*{box-sizing:border-box}html{scroll-padding-top:86px;scroll-behavior:smooth}body{margin:0;color:#434350;font:16px/1.56 Georgia,"Times New Roman",serif;--navy:#0c106d;--blue:#006fb5}
+canvas{position:fixed;inset:0;z-index:-1;pointer-events:none}
+header{background:var(--navy);position:sticky;top:0;z-index:3}
+nav{margin:auto;max-width:1180px;display:flex;justify-content:flex-end;gap:clamp(20px,3vw,45px);padding:0 24px;white-space:nowrap;overflow:auto;scrollbar-width:none}
+nav a{color:white;padding:14px 0 9px;border-bottom:2px solid transparent;margin-bottom:6px;font-weight:bold;font-size:15px}nav a.active,nav a:hover{border-color:white;text-decoration:none}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}
+main{display:grid;max-width:1230px;padding:0 36px;margin:0 auto;grid-template-columns:235px minmax(0,1fr);gap:clamp(45px,6vw,94px)}
+aside{text-align:center;align-self:start;position:sticky;top:94px;margin-top:40px}
+aside img{width:136px;height:136px;object-fit:cover;border-radius:50%}
+h1,h2,h3{color:var(--navy);line-height:1.2}
+h1{font-size:28px;margin:16px 0 20px}aside p{margin:0 0 12px}aside .email{font:14px monospace;color:#44445a}
+.social{display:flex;justify-content:center;align-items:center;gap:23px;margin:26px 0}
+.social a{font:21px brands;color:#08396b}.social a:hover{color:var(--blue);text-decoration:none}.social .cv{font:bold 14px Georgia;border:1.5px solid;border-radius:3px;padding:1px 4px}
+.content{min-width:0;padding:42px 0 80px}section+section{margin-top:36px}
+h2{font-size:25px;margin:0 0 14px;padding-left:12px;border-left:5px solid var(--navy)}
+p{margin:0 0 16px}.news{padding-left:22px;margin:0}.news li{padding-left:3px;margin-bottom:4px}.news strong{color:#25284c}
+.note{font-size:14px;font-style:italic;margin-top:-8px}
+article{display:grid;grid-template-columns:clamp(170px,16vw,210px) 1fr;gap:28px;align-items:center;padding:16px 0 24px}
+.thumb{display:block;position:relative;cursor:zoom-in;border:0;background:white;padding:0;width:100%;border-radius:6px;box-shadow:1px 2px 8px #17204735}
+.thumb img,.thumb svg{display:block;width:100%;height:136px;object-fit:contain;border-radius:6px}
+.badge{position:absolute;top:-7px;left:-5px;padding:2px 13px;background:#083570;color:white;font:bold 12px/1.4 Georgia;border-radius:2px;box-shadow:0 1px 4px #11243c33}
+article h3{font-size:16px;line-height:1.4;margin:0 0 4px;color:#292941}article p{font-size:15px;line-height:1.45;margin:3px 0}article strong{text-decoration:underline;text-underline-offset:2px}sup{line-height:0}
+.actions{display:flex;gap:9px;margin-top:8px}.actions a{color:#152653;border:1px solid #45547b;padding:1px 8px;font-size:13px}.actions a:hover{background:var(--navy);color:white;text-decoration:none}
+.entry{margin:20px 0}.entry h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:17px;margin:0 0 6px}.entry time{font-size:15px;color:#55576a;font-weight:normal}.entry p{margin:0}
+dialog{max-width:94vw;max-height:93vh;border:0;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#050832ad}dialog img{display:block;width:min(1050px,90vw);cursor:zoom-in}dialog img.big{width:1500px;cursor:zoom-out}dialog button{position:sticky;float:right;top:6px;margin:6px 6px -40px 0;border:0;border-radius:50%;width:34px;height:34px;font-size:23px;color:white;background:var(--navy);cursor:pointer}
+@media(max-width:920px){main{grid-template-columns:188px 1fr;gap:35px;padding:0 24px}nav{justify-content:flex-start}article{gap:18px;grid-template-columns:150px 1fr}.social{gap:15px}}
+@media(max-width:730px){main{display:block;padding:0 20px}aside{position:static;margin:26px auto 0;display:grid;grid-template-columns:95px 1fr;text-align:left;gap:0 18px}aside img{width:95px;height:95px;grid-row:1/5}h1{margin:0 0 5px;font-size:24px}aside p{font-size:14px;margin:0 0 5px;line-height:1.35}aside .email{font-size:12px}.social{justify-content:flex-start;margin:12px 0 0;gap:19px}.social a{font-size:18px}.content{padding-top:32px}nav{padding:0 16px;gap:22px}nav a{font-size:14px}article{display:block}.thumb{max-width:260px;margin:0 auto 18px}.thumb img,.thumb svg{height:168px}h2{font-size:23px}section+section{margin-top:29px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+article{grid-template-columns:clamp(185px,19vw,236px) 1fr}
+.thumb{margin-top:15px;border-radius:4px;box-shadow:0 1px 6px #17204726}
+.thumb img{height:auto;border-radius:4px}
+.thumb.radar{aspect-ratio:1.305}
+.thumb.radar img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:top}
+.badge{top:auto;bottom:100%;left:0;border-radius:3px 3px 0 0}
+@media(max-width:920px){article{grid-template-columns:165px 1fr}}
+@media(max-width:730px){.thumb{max-width:310px;margin:15px auto 16px}}
+</style></head><body><canvas aria-hidden="true"></canvas>
+<header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/cv/">CV</a><a href="https://zimu-yu.github.io/resources/">Resources</a></nav></header>
+<main><aside><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
+<div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf">CV</a></div></aside>
+<div class="content"><section id="about"><h2>About Me</h2>
+<p>I’m Zimu Yu (余自牧). I studied Statistics at Zhongnan University of Economics and Law (ZUEL). My interest in computational biology grew out of my background in probability theory and mathematical statistics.</p>
+<p>I currently work as a research assistant with <a href="https://life.tsinghua.edu.cn/lifeen/info/1034/1086.htm">Prof. Haipeng Gong’s group at Tsinghua University</a>, <a href="https://tsxy.zuel.edu.cn/2025/0527/c14199a392774/page.htm">Prof. Yunxin Xu’s group at ZUEL</a>, and <a href="https://med.emory.edu/directory/profile/?u=XSUN28">Prof. Xiaobo Sun’s group at Emory University</a>.</p>
+<p>I use <strong>statistics and machine learning</strong> to study how mutations interact to shape protein function and how cells differ across samples. My research interests include protein fitness landscapes, mutational epistasis, protein engineering, and single-cell and multi-omics data analysis.</p>
+<p>I hope to pursue a Ph.D. at the intersection of statistics, machine learning, and computational biology. I’m always happy to <a href="mailto:yuzimu240@gmail.com">discuss related research</a>.</p></section>
+<section id="news"><h2>News</h2>{{ content | replace_first: '<ul>', '<ul class="news">' }}</section>
+<section id="publications"><h2>Publications</h2><p class="note">* Equal contribution.</p><article><button class="thumb cerebra-epistasis" aria-label="View full Cerebra-Epistasis figure"><img src="/images/research/cerebra-epistasis-overview.png" alt="Cerebra-Epistasis overview"><span class="badge">Under review</span></button><div><h3>From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</h3><p>Weizhe Wang<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Endi Yang, Ziyu Shi, Shize Yu, Jian Hu, Yunxin Xu, and Haipeng Gong</p><div><em><em>bioRxiv</em> preprint, 2026. Under review at <em>Nature Methods</em>.</em></div><div class="actions"><a href="https://zimu-yu.github.io/research/cerebra-epistasis/">Project</a><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a><a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a><a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></div></div></article><article><button class="thumb radar" aria-label="View full RADAR figure"><img src="/images/research/radar-overview.png" alt="RADAR overview"><span class="badge">Under revision</span></button><div><h3>RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</h3><p>Kaichen Xu<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Zhongkun Qu<sup>*</sup>, Kainan Liu, Yunxin Xu, Hao Wu, and Xiaobo Sun</p><div><em>Manuscript, 2026. Under revision at <em>Briefings in Bioinformatics</em>.</em></div><div class="actions"><a href="https://zimu-yu.github.io/research/radar/">Project</a><a href="https://github.com/Catchxu/RADAR">Code</a></div></div></article><article><button class="thumb metaai" aria-label="View full MetaAI figure"><img src="/images/research/metaai-figure1.png" alt="MetaAI overview"><span class="badge">Under review</span></button><div><h3>Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</h3><p>Wei Wang<sup>*</sup>, Shize Yu<sup>*</sup>, Yunhao Shen, <strong>Zimu Yu</strong>, Ziyu Shi, Gengjiang Liu, Da Shen, Donghan Li, Yajun Zhang, Yunxin Xu, Haipeng Gong, and Shuyi Zhang</p><div><em>Manuscript, 2026. Under review at <em>Nature Microbiology</em>.</em></div><div class="actions"><a href="https://github.com/xulab-research/MetaAI-research">Code</a></div></div></article><article><button class="thumb cape" aria-label="View full CAPE figure"><img src="/images/research/cape.png" alt="CAPE overview"><span class="badge">NeurIPS 2025</span></button><div><h3>Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</h3><p>Kaichen Xu<sup>*</sup>, Yihang Du, Mianpeng Liu, <strong>Zimu Yu</strong>, and Xiaobo Sun<sup>*</sup></p><div><em>In <em>Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS)</em>, 2025.</em></div><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a><a href="https://github.com/Catchxu/CAPE">Code</a></div></div></article></section>
+<section id="experience"><h2>Research Experience</h2>
+<div class="entry"><h3>Emory University <time>Jan 2026 – Present</time></h3><p>Research Assistant, Department of Human Genetics · Prof. Xiaobo Sun</p><a href="https://zimu-yu.github.io/research/radar/">RADAR</a> · Anomalous cell detection in single-cell omics</div>
+<div class="entry"><h3>Tsinghua University <time>Aug 2025 – Present</time></h3><p>Research Assistant, School of Life Sciences · Prof. Haipeng Gong</p><a href="https://zimu-yu.github.io/research/cerebra-epistasis/">Cerebra-Epistasis</a> · Protein fitness landscapes and mutational epistasis</div>
+<div class="entry"><h3>Zhongnan University of Economics and Law <time>Mar 2025 – Present</time></h3><p>Research Assistant, School of Statistics and Mathematics · Prof. Yunxin Xu</p>MetaAI · Protein engineering and stability prediction</div></section>
+<section id="education"><h2>Education</h2><div class="entry"><h3>Zhongnan University of Economics and Law <time>Sep 2021 – Jul 2025</time></h3>B.S. in Statistics · Wuhan, China</div></section></div></main>
+<dialog><button aria-label="Close">×</button><img alt=""></dialog>
+<script>
+const d=document.querySelector('dialog'),img=d.querySelector('img');
+for(const b of document.querySelectorAll('button.thumb'))b.onclick=()=>{img.src=b.firstChild.src;img.alt=b.firstChild.alt;img.className='';d.showModal();d.scrollTo(0,0)};
+d.querySelector('button').onclick=()=>d.close();img.onclick=()=>img.classList.toggle('big');d.onclick=e=>{if(e.target===d)d.close()};
+const links=[...document.querySelectorAll('nav a[href^="#"]')];
+function sync(){let cur=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<110).pop()||links[0];if(scrollY>0&&innerHeight+scrollY>=document.body.scrollHeight-2)cur=links.at(-1);links.forEach(a=>a.classList.toggle('active',a===cur));if(cur.offsetLeft<document.querySelector('nav').scrollLeft||cur.offsetLeft+cur.offsetWidth>innerWidth+document.querySelector('nav').scrollLeft)document.querySelector('nav').scrollLeft=cur.offsetLeft-16}
+addEventListener('scroll',sync,{passive:true});sync();
+const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let width,height,frame,last=-100;
+function contours(x,y,size,angle,t,color,opacity){
+  ctx.save();
+  ctx.translate(x,y);
+  ctx.rotate(angle);
+  ctx.scale(size,size*.70);
+  const wash=ctx.createRadialGradient(0,0,0,0,0,1.1);
+  wash.addColorStop(0,'rgba('+color+',.055)');
+  wash.addColorStop(1,'rgba('+color+',0)');
+  ctx.fillStyle=wash;
+  ctx.fillRect(-1.15,-1.15,2.3,2.3);
+  ctx.strokeStyle='rgb('+color+')';
+  ctx.lineWidth=1/size;
+  for(let i=0;i<20;i++){
+    const u=i/19, phase=t+u*2.6;
+    ctx.globalAlpha=opacity*(1-u*u);
+    ctx.beginPath();
+    for(let j=0;j<=150;j++){
+      const a=j*Math.PI/75;
+      const r=(.14+u*.95)*(1+.16*Math.sin(3*a+phase)+.09*Math.cos(2*a-phase*.8)+.05*Math.sin(5*a-t));
+      ctx.lineTo(r*Math.cos(a)+.1*Math.sin(phase),r*Math.sin(a)+.09*Math.cos(phase));
+    }
+    ctx.closePath();
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+function paint(ms){
+  const t=reduced.matches?0:ms*.00042;
+  ctx.clearRect(0,0,width,height);
+  const narrow=width<730, size=Math.min(width*.36,440);
+  contours(-size*.12,height*.71+size*.05*Math.sin(t),size,-.65,t,'35,100,179',narrow?.13:.20);
+  contours(width+size*.06,height*.15,size*.86,-.76,2-t*.82,'35,145,161',.18);
+  contours(width*.95,height*1.08,size*.70,.42,t*.72,'79,86,183',.12);
+}
+function animate(ms){
+  if(ms-last>=48){paint(ms);last=ms}
+  frame=requestAnimationFrame(animate);
+}
+function refresh(){
+  cancelAnimationFrame(frame);
+  if(document.hidden)return;
+  const scale=Math.min(devicePixelRatio||1,2);
+  width=document.documentElement.clientWidth;height=innerHeight;
+  canvas.width=Math.round(width*scale);canvas.height=Math.round(height*scale);
+  canvas.style.width=width+'px';canvas.style.height=height+'px';
+  ctx.setTransform(scale,0,0,scale,0,0);
+  paint(performance.now());
+  if(!reduced.matches)frame=requestAnimationFrame(animate);
+}
+addEventListener('resize',refresh);
+document.addEventListener('visibilitychange',refresh);
+reduced.addEventListener('change',refresh);
+refresh();
+</script></body></html>
