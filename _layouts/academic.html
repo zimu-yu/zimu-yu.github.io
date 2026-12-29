@@ -15,7 +15,7 @@ h1,h2,h3{color:var(--navy);line-height:1.2}
 h1{font-size:28px;margin:16px 0 20px}aside p{margin:0 0 12px}aside .email{font:14px monospace;color:#44445a}
 .social{display:flex;justify-content:center;align-items:center;gap:23px;margin:26px 0}
 .social a{font:21px brands;color:#08396b}.social a:hover{color:var(--blue);text-decoration:none}.social .cv{font:bold 14px Georgia;border:1.5px solid;border-radius:3px;padding:1px 4px}
-.content{min-width:0;padding:42px 0 80px}section+section{margin-top:36px}
+.content{min-width:0;padding:42px 0 80px}section:focus:not(:focus-visible){outline:none}section+section{margin-top:36px}
 h2{font-size:25px;margin:0 0 14px;padding-left:12px;border-left:5px solid var(--navy)}
 p{margin:0 0 16px}.news{padding-left:22px;margin:0}.news li{padding-left:3px;margin-bottom:4px}.news strong{color:#25284c}
 .note{font-size:14px;font-style:italic;margin-top:-8px}
@@ -28,7 +28,7 @@ article h3{font-size:16px;line-height:1.4;margin:0 0 4px;color:#292941}article p
 .entry{margin:20px 0}.entry h3{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px;font-size:17px;margin:0 0 6px}.entry time{font-size:15px;color:#55576a;font-weight:normal}.entry p{margin:0}
 dialog{max-width:94vw;max-height:93vh;border:0;padding:0;overscroll-behavior:contain}dialog::backdrop{background:#050832ad}dialog img{display:block;width:min(1050px,90vw);cursor:zoom-in}dialog img.big{width:1500px;cursor:zoom-out}dialog button{position:sticky;float:right;top:6px;margin:6px 6px -40px 0;border:0;border-radius:50%;width:34px;height:34px;font-size:23px;color:white;background:var(--navy);cursor:pointer}
 @media(max-width:920px){main{grid-template-columns:188px 1fr;gap:35px;padding:0 24px}nav{justify-content:flex-start}article{gap:18px;grid-template-columns:150px 1fr}.social{gap:15px}}
-@media(max-width:730px){main{display:block;padding:0 20px}aside{position:static;margin:26px auto 0;display:grid;grid-template-columns:95px 1fr;text-align:left;gap:0 18px}aside img{width:95px;height:95px;grid-row:1/5}h1{margin:0 0 5px;font-size:24px}aside p{font-size:14px;margin:0 0 5px;line-height:1.35}aside .email{font-size:12px}.social{justify-content:flex-start;margin:12px 0 0;gap:19px}.social a{font-size:18px}.content{padding-top:32px}nav{padding:0 16px;gap:22px}nav a{font-size:14px}article{display:block}.thumb{max-width:260px;margin:0 auto 18px}.thumb img,.thumb svg{height:168px}h2{font-size:23px}section+section{margin-top:29px}}
+@media(max-width:730px){main{display:block;padding:0 20px}aside{position:static;margin:26px auto 0;display:grid;grid-template-columns:95px 1fr;text-align:left;gap:0 18px}aside img{width:95px;height:95px;grid-row:1/5}h1{margin:0 0 5px;font-size:24px}aside p{font-size:14px;margin:0 0 5px;line-height:1.35}aside .email{font-size:12px}.social{justify-content:flex-start;margin:12px 0 0;gap:19px}.social a{font-size:18px}.content{padding-top:32px}nav{padding:0 16px;gap:22px}nav a{font-size:14px}article{display:block}.thumb{max-width:260px;margin:0 auto 18px}.thumb img,.thumb svg{height:168px}h2{font-size:23px}section:focus:not(:focus-visible){outline:none}section+section{margin-top:29px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 article{grid-template-columns:clamp(185px,19vw,236px) 1fr}
 .thumb{margin-top:15px;border-radius:4px;box-shadow:0 1px 6px #17204726}
@@ -38,28 +38,122 @@ article{grid-template-columns:clamp(185px,19vw,236px) 1fr}
 .badge{top:auto;bottom:100%;left:0;border-radius:3px 3px 0 0}
 @media(max-width:920px){article{grid-template-columns:165px 1fr}}
 @media(max-width:730px){.thumb{max-width:310px;margin:15px auto 16px}}
+[data-view]{border:0;background:none;font:inherit;padding:0;color:var(--blue);cursor:pointer}
+nav [data-view]{color:white;font-size:15px;font-weight:bold;margin-bottom:3px}
+nav [data-view]:hover,.entry [data-view]:hover{text-decoration:underline;text-underline-offset:4px}
+.actions [data-view]{color:#152653;border:1px solid #45547b;padding:1px 8px;font-size:13px}
+.actions [data-view]:hover{background:var(--navy);color:white}
+html:has(dialog[open]){overflow:hidden}
+#panel{width:min(990px,94vw);max-height:90dvh;color:inherit;border-radius:10px;border-top:5px solid var(--navy);box-shadow:0 16px 80px #080b353b}
+#panel .close{margin:12px 12px -46px 0;top:12px}
+#detail-body{padding:32px 38px 24px}
+#panel h2{font-size:29px;margin-right:30px}
+#panel h3{font-size:19px;line-height:1.4;margin:15px 0 22px;color:#282b48}
+.detail{display:grid;grid-template-columns:40% 1fr;gap:28px;align-items:center}
+#panel .diagram{position:static;float:none;width:100%;height:auto;margin:0;padding:0;background:white;border-radius:0;display:block}
+#panel img{width:100%;height:auto}
+.status{border-top:1px solid #dddfea;margin-top:18px;padding-top:15px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px}
+.status p{margin:0}.status a{font-weight:bold}
+.library li{margin-bottom:9px}.library ul{padding-left:20px}
+#panel .library h3{color:var(--navy);margin:24px 0 8px}
+@media(max-width:730px){.detail{display:flex;flex-direction:column;gap:16px}.diagram img{max-height:32vh;object-fit:contain}#detail-body{padding:22px 18px}#panel h2{font-size:23px}#panel h3{font-size:17px}nav [data-view]{font-size:14px}}
 </style></head><body><canvas aria-hidden="true"></canvas>
-<header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/cv/">CV</a><a href="https://zimu-yu.github.io/resources/">Resources</a></nav></header>
+<header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a><button data-view="resources">Resources</button></nav></header>
 <main><aside><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
-<div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf">CV</a></div></aside>
+<div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
 <p>I’m Zimu Yu (余自牧). I studied Statistics at Zhongnan University of Economics and Law (ZUEL). My interest in computational biology grew out of my background in probability theory and mathematical statistics.</p>
 <p>I currently work as a research assistant with <a href="https://life.tsinghua.edu.cn/lifeen/info/1034/1086.htm">Prof. Haipeng Gong’s group at Tsinghua University</a>, <a href="https://tsxy.zuel.edu.cn/2025/0527/c14199a392774/page.htm">Prof. Yunxin Xu’s group at ZUEL</a>, and <a href="https://med.emory.edu/directory/profile/?u=XSUN28">Prof. Xiaobo Sun’s group at Emory University</a>.</p>
 <p>I use <strong>statistics and machine learning</strong> to study how mutations interact to shape protein function and how cells differ across samples. My research interests include protein fitness landscapes, mutational epistasis, protein engineering, and single-cell and multi-omics data analysis.</p>
 <p>I hope to pursue a Ph.D. at the intersection of statistics, machine learning, and computational biology. I’m always happy to <a href="mailto:yuzimu240@gmail.com">discuss related research</a>.</p></section>
 <section id="news"><h2>News</h2>{{ content | replace_first: '<ul>', '<ul class="news">' }}</section>
-<section id="publications"><h2>Publications</h2><p class="note">* Equal contribution.</p><article><button class="thumb cerebra-epistasis" aria-label="View full Cerebra-Epistasis figure"><img src="/images/research/cerebra-epistasis-overview.png" alt="Cerebra-Epistasis overview"><span class="badge">Under review</span></button><div><h3>From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</h3><p>Weizhe Wang<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Endi Yang, Ziyu Shi, Shize Yu, Jian Hu, Yunxin Xu, and Haipeng Gong</p><div><em><em>bioRxiv</em> preprint, 2026. Under review at <em>Nature Methods</em>.</em></div><div class="actions"><a href="https://zimu-yu.github.io/research/cerebra-epistasis/">Project</a><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a><a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a><a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></div></div></article><article><button class="thumb radar" aria-label="View full RADAR figure"><img src="/images/research/radar-overview.png" alt="RADAR overview"><span class="badge">Under revision</span></button><div><h3>RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</h3><p>Kaichen Xu<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Zhongkun Qu<sup>*</sup>, Kainan Liu, Yunxin Xu, Hao Wu, and Xiaobo Sun</p><div><em>Manuscript, 2026. Under revision at <em>Briefings in Bioinformatics</em>.</em></div><div class="actions"><a href="https://zimu-yu.github.io/research/radar/">Project</a><a href="https://github.com/Catchxu/RADAR">Code</a></div></div></article><article><button class="thumb metaai" aria-label="View full MetaAI figure"><img src="/images/research/metaai-figure1.png" alt="MetaAI overview"><span class="badge">Under review</span></button><div><h3>Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</h3><p>Wei Wang<sup>*</sup>, Shize Yu<sup>*</sup>, Yunhao Shen, <strong>Zimu Yu</strong>, Ziyu Shi, Gengjiang Liu, Da Shen, Donghan Li, Yajun Zhang, Yunxin Xu, Haipeng Gong, and Shuyi Zhang</p><div><em>Manuscript, 2026. Under review at <em>Nature Microbiology</em>.</em></div><div class="actions"><a href="https://github.com/xulab-research/MetaAI-research">Code</a></div></div></article><article><button class="thumb cape" aria-label="View full CAPE figure"><img src="/images/research/cape.png" alt="CAPE overview"><span class="badge">NeurIPS 2025</span></button><div><h3>Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</h3><p>Kaichen Xu<sup>*</sup>, Yihang Du, Mianpeng Liu, <strong>Zimu Yu</strong>, and Xiaobo Sun<sup>*</sup></p><div><em>In <em>Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS)</em>, 2025.</em></div><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a><a href="https://github.com/Catchxu/CAPE">Code</a></div></div></article></section>
+<section id="publications"><h2>Publications</h2><p class="note">* Equal contribution.</p><article><button class="thumb cerebra-epistasis" aria-label="View full Cerebra-Epistasis figure"><img src="/images/research/cerebra-epistasis-overview.png" alt="Cerebra-Epistasis overview"><span class="badge">Under review</span></button><div><h3>From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</h3><p>Weizhe Wang<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Endi Yang, Ziyu Shi, Shize Yu, Jian Hu, Yunxin Xu, and Haipeng Gong</p><div><em><em>bioRxiv</em> preprint, 2026. Under review at <em>Nature Methods</em>.</em></div><div class="actions"><button data-view="cerebra-epistasis">Project</button><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a><a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a><a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></div></div></article><article><button class="thumb radar" aria-label="View full RADAR figure"><img src="/images/research/radar-overview.png" alt="RADAR overview"><span class="badge">Under revision</span></button><div><h3>RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</h3><p>Kaichen Xu<sup>*</sup>, <strong>Zimu Yu<sup>*</sup></strong>, Zhongkun Qu<sup>*</sup>, Kainan Liu, Yunxin Xu, Hao Wu, and Xiaobo Sun</p><div><em>Manuscript, 2026. Under revision at <em>Briefings in Bioinformatics</em>.</em></div><div class="actions"><button data-view="radar">Project</button><a href="https://github.com/Catchxu/RADAR">Code</a></div></div></article><article><button class="thumb metaai" aria-label="View full MetaAI figure"><img src="/images/research/metaai-figure1.png" alt="MetaAI overview"><span class="badge">Under review</span></button><div><h3>Deciphering the cellular sequence–metabolite synthetic landscape enables predictive design by MetaAI</h3><p>Wei Wang<sup>*</sup>, Shize Yu<sup>*</sup>, Yunhao Shen, <strong>Zimu Yu</strong>, Ziyu Shi, Gengjiang Liu, Da Shen, Donghan Li, Yajun Zhang, Yunxin Xu, Haipeng Gong, and Shuyi Zhang</p><div><em>Manuscript, 2026. Under review at <em>Nature Microbiology</em>.</em></div><div class="actions"><a href="https://github.com/xulab-research/MetaAI-research">Code</a></div></div></article><article><button class="thumb cape" aria-label="View full CAPE figure"><img src="/images/research/cape.png" alt="CAPE overview"><span class="badge">NeurIPS 2025</span></button><div><h3>Causality-Induced Positional Encoding for Transformer-Based Representation Learning of Non-Sequential Features</h3><p>Kaichen Xu<sup>*</sup>, Yihang Du, Mianpeng Liu, <strong>Zimu Yu</strong>, and Xiaobo Sun<sup>*</sup></p><div><em>In <em>Proceedings of the 39th Conference on Neural Information Processing Systems (NeurIPS)</em>, 2025.</em></div><div class="actions"><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a><a href="https://github.com/Catchxu/CAPE">Code</a></div></div></article></section>
 <section id="experience"><h2>Research Experience</h2>
-<div class="entry"><h3>Emory University <time>Jan 2026 – Present</time></h3><p>Research Assistant, Department of Human Genetics · Prof. Xiaobo Sun</p><a href="https://zimu-yu.github.io/research/radar/">RADAR</a> · Anomalous cell detection in single-cell omics</div>
-<div class="entry"><h3>Tsinghua University <time>Aug 2025 – Present</time></h3><p>Research Assistant, School of Life Sciences · Prof. Haipeng Gong</p><a href="https://zimu-yu.github.io/research/cerebra-epistasis/">Cerebra-Epistasis</a> · Protein fitness landscapes and mutational epistasis</div>
+<div class="entry"><h3>Emory University <time>Jan 2026 – Present</time></h3><p>Research Assistant, Department of Human Genetics · Prof. Xiaobo Sun</p><button data-view="radar">RADAR</button> · Anomalous cell detection in single-cell omics</div>
+<div class="entry"><h3>Tsinghua University <time>Aug 2025 – Present</time></h3><p>Research Assistant, School of Life Sciences · Prof. Haipeng Gong</p><button data-view="cerebra-epistasis">Cerebra-Epistasis</button> · Protein fitness landscapes and mutational epistasis</div>
 <div class="entry"><h3>Zhongnan University of Economics and Law <time>Mar 2025 – Present</time></h3><p>Research Assistant, School of Statistics and Mathematics · Prof. Yunxin Xu</p>MetaAI · Protein engineering and stability prediction</div></section>
 <section id="education"><h2>Education</h2><div class="entry"><h3>Zhongnan University of Economics and Law <time>Sep 2021 – Jul 2025</time></h3>B.S. in Statistics · Wuhan, China</div></section></div></main>
 <dialog><button aria-label="Close">×</button><img alt=""></dialog>
-<script>
+<template id="view-radar"><h2 id="panel-title">RADAR</h2><h3>RADAR enables marker-free fine-grained discovery of anomalous cells in multi-sample and multimodal single-cell omics</h3><div class="detail"><div><button class="diagram" aria-label="Enlarge figure"><img alt="RADAR overview"></button></div><div><p>Disease-associated cell populations and states can be absent from healthy reference tissues, yet difficult to identify without known markers. Differences between samples and measurement modalities further complicate their discovery by obscuring biological heterogeneity with technical variation.</p>
+
+<p>RADAR is a generative adversarial framework that combines anomalous-cell detection, cross-sample and cross-modal alignment, and fine-grained subtype resolution. It does not require annotated reference cells and can transfer information from scRNA-seq references to less common omics modalities.</p>
+
+<p>Evaluations across modalities, platforms, species, tissues, and diseases demonstrate its ability to discover anomalous cells and distinguish their compositional heterogeneity across samples. The framework supports analyses of scRNA-seq, scATAC-seq, and spatial transcriptomics data.</p>
+</div></div><div class="status"><p><strong>Status:</strong> Manuscript under revision at Briefings in Bioinformatics.</p>
+<p><a href="https://github.com/Catchxu/RADAR">Code</a></p>
+</div></template><template id="view-cerebra-epistasis"><h2 id="panel-title">Cerebra-Epistasis</h2><h3>From single-sequence structure prediction to protein fitness landscape through a composable, epistasis-aware mutation atlas</h3><div class="detail"><div><button class="diagram" aria-label="Enlarge figure"><img alt="Cerebra-Epistasis overview"></button></div><div><p>Predicting the effects of multiple mutations requires modeling epistasis: interactions that make their combined effect differ from the sum of individual effects. Cerebra-Epistasis couples a single-sequence structure predictor with a fitness model that jointly represents additive and epistatic effects, placing these interactions in a three-dimensional structural context.</p>
+
+<p>The framework encodes a wild-type protein once to construct a mutation-indexed atlas of single-mutation scores and epistatic representations. An assembly module retrieves and combines these components to predict fitness and epistasis for arbitrary-order mutants, making large combinatorial landscapes accessible without encoding every mutant separately.</p>
+
+<p>Across diverse assays, the model extrapolated from low-order measurements to unseen higher-order combinations and recovered experimentally observed epistatic patterns, including interactions between spatially close residues.</p>
+</div></div><div class="status"><p><strong>Status:</strong> bioRxiv preprint, 2026. Under review at Nature Methods.</p>
+<p><a href="https://doi.org/10.64898/2026.09.24.753701">Preprint</a> · <a href="https://github.com/xulab-research/Cerebra-Epistasis">Code</a> · <a href="https://structpred.life.tsinghua.edu.cn/server_cerebra_epistasis.html">Server</a></p>
+</div></template><template id="view-resources"><h2 id="panel-title">Resources</h2><div class="library">
+<p>A growing collection of books, documentation, and tools related to my research. The links point to official project pages or learning materials.</p>
+
+<h3 id="machine-learning">Machine learning</h3>
+
+<ul>
+  <li><a href="https://d2l.ai/">Dive into Deep Learning</a> — an interactive introduction to deep learning, combining mathematical explanations and code.</li>
+  <li><a href="https://probml.github.io/pml-book/">Probabilistic Machine Learning</a> — a reference for probabilistic modeling and machine learning.</li>
+  <li><a href="https://pytorch.org/docs/stable/index.html">PyTorch documentation</a> — reference documentation for models, tensors, and training workflows.</li>
+</ul>
+
+<h3 id="protein-modeling--engineering">Protein modeling &amp; engineering</h3>
+
+<ul>
+  <li><a href="https://proteingym.org/">ProteinGym</a> — resources for evaluating protein fitness prediction.</li>
+  <li><a href="https://github.com/facebookresearch/esm">ESM</a> — protein language models and associated tools.</li>
+  <li><a href="https://github.com/dauparas/ProteinMPNN">ProteinMPNN</a> — protein sequence design conditioned on structure.</li>
+  <li><a href="https://www.rosettacommons.org/">Rosetta</a> — software and resources for biomolecular modeling.</li>
+</ul>
+
+<h3 id="single-cell--computational-biology">Single-cell &amp; computational biology</h3>
+
+<ul>
+  <li><a href="https://scanpy.readthedocs.io/">Scanpy</a> — tools for analyzing single-cell gene expression data.</li>
+  <li><a href="https://scverse.org/">scverse</a> — an ecosystem of tools for single-cell analysis.</li>
+  <li><a href="https://biopython.org/">Biopython</a> — Python tools for biological computation.</li>
+</ul>
+
+<h3 id="mathematics--statistics">Mathematics &amp; statistics</h3>
+
+<p>Useful foundations for the topics above include linear algebra, probability, statistical inference, and optimization. I will add specific reading notes as this collection grows.</p>
+
+<h3 id="research-software">Research software</h3>
+
+<ul>
+  <li><a href="https://docs.python.org/3/">Python documentation</a> — language and standard-library reference.</li>
+  <li><a href="https://www.r-project.org/">R Project</a> — statistical computing and graphics.</li>
+  <li><a href="https://git-scm.com/doc">Git documentation</a> — version control and collaborative development.</li>
+</ul>
+
+</div></template><dialog id="panel" aria-labelledby="panel-title"><button class="close" aria-label="Close">×</button><div id="detail-body"></div></dialog><script>
 const d=document.querySelector('dialog'),img=d.querySelector('img');
 for(const b of document.querySelectorAll('button.thumb'))b.onclick=()=>{img.src=b.firstChild.src;img.alt=b.firstChild.alt;img.className='';d.showModal();d.scrollTo(0,0)};
 d.querySelector('button').onclick=()=>d.close();img.onclick=()=>img.classList.toggle('big');d.onclick=e=>{if(e.target===d)d.close()};
 const links=[...document.querySelectorAll('nav a[href^="#"]')];
+for(const link of links)link.addEventListener('click',event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const section=document.querySelector(link.hash);
+ if(link.hash==='#about')window.scrollTo({top:0});else section.scrollIntoView();
+ section.tabIndex=-1;section.focus({preventScroll:true});
+});
+const panel=document.getElementById('panel'),bodyContent=document.getElementById('detail-body');
+for(const trigger of document.querySelectorAll('[data-view]'))trigger.onclick=()=>{
+ const key=trigger.dataset.view;
+ bodyContent.replaceChildren(document.getElementById('view-'+key).content.cloneNode(true));
+ const figure=bodyContent.querySelector('.diagram');
+ if(figure){
+  const source=document.querySelector('.thumb.'+key);
+  figure.querySelector('img').src=source.querySelector('img').src;
+  figure.onclick=()=>source.click();
+ }
+ panel.showModal();panel.scrollTop=0;
+};
+panel.querySelector('.close').onclick=()=>panel.close();
+panel.onclick=e=>{if(e.target===panel)panel.close()};
 function sync(){let cur=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<110).pop()||links[0];if(scrollY>0&&innerHeight+scrollY>=document.body.scrollHeight-2)cur=links.at(-1);links.forEach(a=>a.classList.toggle('active',a===cur));if(cur.offsetLeft<document.querySelector('nav').scrollLeft||cur.offsetLeft+cur.offsetWidth>innerWidth+document.querySelector('nav').scrollLeft)document.querySelector('nav').scrollLeft=cur.offsetLeft-16}
 addEventListener('scroll',sync,{passive:true});sync();
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
