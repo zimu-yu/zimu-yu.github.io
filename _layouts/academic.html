@@ -62,14 +62,14 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 
 .portrait{position:relative;width:136px;height:136px;margin:0 auto}
 .portrait img{display:block;width:100%;height:100%}
-.portrait .hood{border-radius:50%;overflow:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:inset(0 0 100%);transition:clip-path .34s ease-in-out}
+.portrait .hood{border-radius:50%;overflow:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;}
 .portrait button{position:absolute;z-index:1;bottom:-12px;right:-24px;padding:0 9px;white-space:nowrap;height:27px;border:1px solid #c6d2e1;border-radius:16px;background:white;color:var(--navy);box-shadow:0 2px 5px #1224541c;font:600 12px system-ui;cursor:pointer}
 .portrait button:hover{border-color:var(--navy)}
 .portrait button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .portrait button[aria-pressed=true]{background:var(--navy);border-color:white;color:white}
-.portrait button[aria-pressed=true]+.hood{clip-path:inset(0)}
+
 @media(max-width:730px){.portrait{grid-row:1/5;width:95px;height:95px}.portrait button{bottom:-20px;right:-6px;height:25px;padding:0 7px;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.portrait .hood{transition:none}}
+
 </style></head><body><canvas aria-hidden="true"></canvas>
 <header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
 <main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Suit Up</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
@@ -85,7 +85,8 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <clipPath id="suit-cut"><use href="#shoulders"/></clipPath>
 <path id="legs" d="M-3 -8L-22 -24L-25 -49L-16 -27L1 -17ZM-5 -4L-32 -14L-43 -37L-37 -8L-4 3ZM-5 0L-37 8L-44 37L-31 14L-5 8ZM-3 6L-23 23L-26 50L-16 26L3 12Z"/>
 </defs>
-<use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
+<defs><clipPath id="armor-reveal"><path id="armor-tiles" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit"/><use href="#shoulders"/></clipPath></defs>
+<g id="armor-art" visibility="hidden"><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
 <g clip-path="url(#suit-cut)">
 <path fill="#5c0012" opacity=".65" d="M174 253Q213 336 269 324L243 357L310 286V220ZM315 290Q312 327 427 395L476 474L505 392Z"/>
 <path fill="#0c2760" stroke="#100d19" stroke-width="6" d="M-5 389Q95 362 191 490H-5ZM489 392Q401 365 305 490H490Z"/>
@@ -107,7 +108,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <path fill="#100d16" d="M140 99C158 127 199 136 224 189C219 211 188 226 166 207C144 188 142 143 140 99ZM327 90C312 124 268 134 235 189C244 214 276 224 301 201C325 179 327 130 327 90Z"/>
 <path fill="url(#lens)" stroke="#bbb" stroke-width="2" d="M153 130Q197 159 213 190C189 218 155 201 153 130ZM314 122Q267 157 247 189C272 216 311 199 314 122Z"/>
 <path fill="none" stroke="white" stroke-width="4" d="M158 141Q161 187 181 196M309 134Q305 179 288 191"/>
-</g></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
+</g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="#d2faff" fill-opacity=".45" stroke="#fff" stroke-width="1.7" d=""/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
 <div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
 <p>I’m Zimu Yu (余自牧). I studied Statistics at Zhongnan University of Economics and Law (ZUEL). My interest in computational biology grew out of my background in probability theory and mathematical statistics.</p>
@@ -143,8 +144,6 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
     <p>The analysis shows how the encodings attenuate attention with causal distance and remain robust to small changes in position. Tests on synthetic and real-world datasets showed that CAPE improved how transformers represent unordered features.</p></div></div><div class="status"><p><strong>Status:</strong> Published at NeurIPS 2025.</p>
 <p><a href="https://proceedings.neurips.cc/paper_files/paper/2025/hash/e16657b9f07021c5554bf9661f18dfcc-Abstract-Conference.html">Paper</a> · <a href="https://github.com/Catchxu/CAPE">Code</a></p></div></template>
 <dialog id="panel" aria-labelledby="panel-title"><button class="close" aria-label="Close">×</button><div id="detail-body"></div></dialog><script>
-const maskButton=document.getElementById('mask-toggle');
-maskButton.addEventListener('click',()=>maskButton.setAttribute('aria-pressed',String(maskButton.getAttribute('aria-pressed')!=='true')));
 const d=document.querySelector('dialog'),img=d.querySelector('img');
 for(const b of document.querySelectorAll('button.thumb'))b.onclick=()=>{img.src=b.firstChild.src;img.alt=b.firstChild.alt;img.className='';d.showModal();d.scrollTo(0,0)};
 d.querySelector('button').onclick=()=>d.close();img.onclick=()=>img.classList.toggle('big');d.onclick=e=>{if(e.target===d)d.close()};
@@ -174,6 +173,53 @@ function sync(){let cur=links.filter(a=>document.querySelector(a.hash).getBoundi
 addEventListener('scroll',sync,{passive:true});sync();
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+function setupSuit(){
+  const button=document.getElementById('mask-toggle'), art=document.getElementById('armor-art');
+  const tiles=document.getElementById('armor-tiles'), light=document.getElementById('armor-light');
+  const cells=[],radius=13,step=radius*Math.sqrt(3);
+  // Three spreading fronts converge at the bridge of the nose.
+  for(let row=0;row<=25;row++)for(let col=0;col<=22;col++){
+    const x=(col+(row%2)*.5)*step,y=row*radius*1.5;
+    if(y<280 && (x<99 || x>372))continue;
+    const chest=Math.hypot(x-244,y-399)/270;
+    const temple=.1+Math.min(Math.hypot(x-140,y-136),Math.hypot(x-330,y-136))/220;
+    const center=.35*Math.exp(-((x-234)**2+(y-177)**2)/2800);
+    const jitter=.045*Math.sin(row*47+col*31);
+    cells.push([x,y,Math.max(0,Math.min(.78,.7*(Math.min(chest,temple)+center)+jitter))]);
+  }
+  function hex(x,y,r){
+    const half=Math.round(r*.5),w=Math.round(r*.866);
+    return 'M'+Math.round(x)+' '+Math.round(y-r)+'l'+w+' '+half+'v'+r+'l-'+w+' '+half+'l-'+w+' -'+half+'v-'+r+'Z';
+  }
+  let progress=0,target=0,frame=0,last=0;
+  function render(){
+    if(progress===0 || progress===1){
+      art.setAttribute('visibility',progress?'visible':'hidden');
+      art.removeAttribute('clip-path');light.setAttribute('d','');return;
+    }
+    let area='',edge='';
+    for(const [x,y,start] of cells){
+      const t=Math.min(1,(progress-start)/.22);
+      if(t<=0)continue;
+      const shape=hex(x,y,Math.ceil(15*t*(2-t)));
+      area+=shape;
+      if(t<.66)edge+=shape;
+    }
+    tiles.setAttribute('d',area);light.setAttribute('d',edge);
+    art.setAttribute('clip-path','url(#armor-reveal)');art.setAttribute('visibility','visible');
+  }
+  function tick(now){
+    const delta=Math.max(0,now-last)/920;last=now;
+    progress=reduced.matches?target:target?Math.min(1,progress+delta):Math.max(0,progress-delta);
+    render();frame=progress===target?0:requestAnimationFrame(tick);
+  }
+  button.addEventListener('click',()=>{
+    target=1-target;button.setAttribute('aria-pressed',String(Boolean(target)));
+    cancelAnimationFrame(frame);last=performance.now();tick(last);
+  });
+}
+setupSuit();
+
 let width,height,frame,last=-100;
 const pointer={x:0,y:0,active:false};
 const release=()=>{pointer.active=false};
