@@ -85,7 +85,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <clipPath id="suit-cut"><use href="#shoulders"/></clipPath>
 <path id="legs" d="M-3 -8L-22 -24L-25 -49L-16 -27L1 -17ZM-5 -4L-32 -14L-43 -37L-37 -8L-4 3ZM-5 0L-37 8L-44 37L-31 14L-5 8ZM-3 6L-23 23L-26 50L-16 26L3 12Z"/>
 </defs>
-<defs><clipPath id="armor-reveal"><path id="armor-tiles" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit"/><use href="#shoulders"/></clipPath></defs>
+<defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit"/><use href="#shoulders"/></clipPath></defs>
 <g id="armor-art" visibility="hidden"><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
 <g clip-path="url(#suit-cut)">
 <path fill="#5c0012" opacity=".65" d="M174 253Q213 336 269 324L243 357L310 286V220ZM315 290Q312 327 427 395L476 474L505 392Z"/>
@@ -110,7 +110,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <use href="#visor" fill="url(#lens)" stroke="#bbb" stroke-width="2"/>
 <g id="lens-flare" opacity="0"><use href="#visor" fill="#5beaff" stroke="#62deff" stroke-width="16" filter="url(#visor-halo)"/><use href="#visor" fill="white" stroke="#d7fcff" stroke-width="5"/></g>
 <path fill="none" stroke="white" stroke-width="4" d="M158 141Q161 187 181 196M309 134Q305 179 288 191"/>
-</g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="#d2faff" fill-opacity=".45" stroke="#fff" stroke-width="1.7" d=""/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
+</g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="none" stroke="#c1f4ff" stroke-width="2.5" stroke-linejoin="round" d=""/><use href="#armor-light" transform="translate(0 5)" opacity=".4" clip-path="url(#armor-outline)"/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
 <div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
 <p>I’m Zimu Yu (余自牧). I studied Statistics at Zhongnan University of Economics and Law (ZUEL). My interest in computational biology grew out of my background in probability theory and mathematical statistics.</p>
@@ -177,36 +177,30 @@ const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 function setupSuit(){
   const button=document.getElementById('mask-toggle'), art=document.getElementById('armor-art');
-  const tiles=document.getElementById('armor-tiles'), light=document.getElementById('armor-light');
-  const cells=[],radius=13,step=radius*Math.sqrt(3);
+  const front=document.getElementById('armor-front'),light=document.getElementById('armor-light');
   const flare=document.getElementById('lens-flare');
-  // Align the center tile with the chest emblem. The upper wave travels through the collar.
-  for(let row=0;row<=25;row++)for(let col=0;col<=22;col++){
-    const x=244+(col-11+(row%2)*.5)*step,y=399+(row-20)*radius*1.5;
-    if(y<280 && (x<99 || x>372))continue;
-    const distance=y>=300 ? Math.hypot(x-244,y-399)+Math.max(0,399-y)*.9 : 188+Math.hypot(x-244,y-300);
-    const jitter=distance===0?0:.018*Math.sin(row*47+col*31);
-    cells.push([x,y,Math.min(.82,distance*.82/480+jitter)]);
-  }
-  function hex(x,y,r){
-    const half=Math.round(r*.5),w=Math.round(r*.866);
-    return 'M'+Math.round(x)+' '+Math.round(y-r)+'l'+w+' '+half+'v'+r+'l-'+w+' '+half+'l-'+w+' -'+half+'v-'+r+'Z';
-  }
   let progress=0,target=0,frame=0,last=0;
+  // A single closed surface grows from the emblem. Narrow crests run ahead of the film.
   function render(){
     if(progress===0 || progress===1){
       art.setAttribute('visibility',progress?'visible':'hidden');
       art.removeAttribute('clip-path');light.setAttribute('d','');return;
     }
-    let area='',edge='';
-    for(const [x,y,start] of cells){
-      const t=Math.min(1,(progress-start)/.18);
-      if(t<=0)continue;
-      const shape=hex(x,y,Math.ceil(15*t*(2-t)));
-      area+=shape;
-      if(t<.66)edge+=shape;
+    const reach=progress*436,span=reach*1.85,limit=Math.min(252,span);
+    const top=[],bottom=[];
+    for(let i=0;i<=240;i++){
+      const x=limit*(i/120-1),u=x+.047*reach+6*Math.sin(.026*reach+.035*x);
+      const depth=Math.sqrt(Math.max(0,1-(x/span)**2));
+      const crest=Math.pow(.5+.5*Math.sin(u*.28+1.6*Math.sin(u*.105)),5);
+      const stream=13*Math.sin(u*.077)+5*Math.sin(.175*u)+2*Math.sin(.72*u)+24*crest;
+      const wrap=Math.min(1,Math.max(0,(reach-140)/80))*Math.min(1,Math.abs(x)/88)*43;
+      const y=399-depth*(reach+wrap+Math.min(1,reach/72)*stream);
+      const px=(244+x).toFixed(1);
+      top.push(px+' '+y.toFixed(1));
+      bottom.push(px+' '+(399+depth*reach*(1.55+.17*Math.sin(.15*x)+.32*crest)).toFixed(1));
     }
-    tiles.setAttribute('d',area);light.setAttribute('d',edge);
+    const area='M'+top.join('L')+'L'+bottom.reverse().join('L')+'Z';
+    front.setAttribute('d',area);light.setAttribute('d',area);
     art.setAttribute('clip-path','url(#armor-reveal)');art.setAttribute('visibility','visible');
   }
   function shine(now){
