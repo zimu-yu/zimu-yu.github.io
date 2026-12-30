@@ -62,23 +62,40 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 
 .portrait{position:relative;width:136px;height:136px;margin:0 auto}
 .portrait img{display:block;width:100%;height:100%}
-.portrait .hood{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:inset(0 0 100%);transition:clip-path .34s ease-in-out}
-.portrait button{position:absolute;z-index:1;bottom:0;right:-9px;padding:0 10px;height:27px;border:1px solid #c6d2e1;border-radius:16px;background:white;color:var(--navy);box-shadow:0 2px 5px #1224541c;font:600 12px system-ui;cursor:pointer}
+.portrait .hood{border-radius:50%;overflow:hidden;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;clip-path:inset(0 0 100%);transition:clip-path .34s ease-in-out}
+.portrait button{position:absolute;z-index:1;bottom:-12px;right:-24px;padding:0 9px;white-space:nowrap;height:27px;border:1px solid #c6d2e1;border-radius:16px;background:white;color:var(--navy);box-shadow:0 2px 5px #1224541c;font:600 12px system-ui;cursor:pointer}
 .portrait button:hover{border-color:var(--navy)}
 .portrait button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .portrait button[aria-pressed=true]{background:var(--navy);border-color:white;color:white}
 .portrait button[aria-pressed=true]+.hood{clip-path:inset(0)}
-@media(max-width:730px){.portrait{grid-row:1/5;width:95px;height:95px}.portrait button{bottom:-8px;right:-4px;height:26px;padding:0 8px}}
+@media(max-width:730px){.portrait{grid-row:1/5;width:95px;height:95px}.portrait button{bottom:-20px;right:-6px;height:25px;padding:0 7px;font-size:11px}}
 @media(prefers-reduced-motion:reduce){.portrait .hood{transition:none}}
 </style></head><body><canvas aria-hidden="true"></canvas>
 <header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
-<main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Mask</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
+<main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Suit Up</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
 <defs>
 <radialGradient id="fabric" cx=".39" cy=".32" r=".72"><stop stop-color="#ff4333"/><stop offset=".49" stop-color="#e61212"/><stop offset=".79" stop-color="#ae0009"/><stop offset="1" stop-color="#56010e"/></radialGradient>
 <linearGradient id="lens" x2=".8" y2=".85"><stop stop-color="#9dabb9"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e3e6e8"/></linearGradient>
 <path id="fit" d="M237 17C168 18 118 62 123 131Q126 161 141 194C151 226 166 250 185 272Q208 302 234 302C268 302 298 264 319 230Q338 205 341 183C343 154 350 126 345 96C338 54 293 16 237 17Z"/>
 <clipPath id="cut"><use href="#fit"/></clipPath>
 </defs>
+<defs>
+<linearGradient id="suit-red" x2=".12" y2="1"><stop stop-color="#570012"/><stop offset=".35" stop-color="#b50712"/><stop offset=".56" stop-color="#f6271b"/><stop offset="1" stop-color="#9b000e"/></linearGradient>
+<path id="shoulders" d="M182 238L182 277L166 312C126 330 55 355 31 374Q11 389 -4 448V485H485V445Q469 392 452 376Q400 343 328 312L309 276V235Z"/>
+<clipPath id="suit-cut"><use href="#shoulders"/></clipPath>
+<path id="legs" d="M-3 -8L-22 -24L-25 -49L-16 -27L1 -17ZM-5 -4L-32 -14L-43 -37L-37 -8L-4 3ZM-5 0L-37 8L-44 37L-31 14L-5 8ZM-3 6L-23 23L-26 50L-16 26L3 12Z"/>
+</defs>
+<use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
+<g clip-path="url(#suit-cut)">
+<path fill="#5c0012" opacity=".65" d="M174 253Q213 336 269 324L243 357L310 286V220ZM315 290Q312 327 427 395L476 474L505 392Z"/>
+<path fill="#0c2760" stroke="#100d19" stroke-width="6" d="M-5 389Q95 362 191 490H-5ZM489 392Q401 365 305 490H490Z"/>
+<path fill="#ffefe8" d="M183 263L179 318Q94 346 21 393L34 355L164 298Z"/>
+<g fill="none" stroke="#370719" stroke-width="3" opacity=".78">
+<path d="M233 297L244 401L245 490M195 268Q203 344 244 401Q286 339 289 263M166 309L244 401L332 306M118 327L244 401L382 331M60 353L244 401L436 354M81 402L244 401L409 404M142 439L244 401L350 438M188 487L244 401L299 486"/>
+<path d="M168 298Q185 319 213 317Q225 320 236 325Q250 315 276 315Q298 310 319 290M143 320Q175 326 189 336Q211 336 220 346Q231 344 239 352Q249 345 267 346Q282 333 304 337Q323 323 349 319M93 335Q137 338 163 354Q191 352 211 362Q225 359 232 376Q244 371 256 376Q266 363 282 362Q303 350 328 358Q355 335 398 336M33 377Q93 367 133 372Q145 389 160 401Q163 418 180 425Q198 424 220 438Q234 436 245 447Q257 437 269 438Q287 424 308 425Q330 416 331 403Q350 385 358 373Q408 357 461 384"/>
+</g>
+<g transform="translate(244 399) scale(1.1)" fill="#0b0914"><use href="#legs"/><use href="#legs" transform="scale(-1 1)"/><circle cy="-13" r="9"/><path d="M0 -9C-19 -7 -12 12 0 32C12 12 19 -7 0 -9Z"/></g>
+</g>
 <use href="#fit" fill="url(#fabric)" stroke="#180912" stroke-width="4"/>
 <g clip-path="url(#cut)">
 <path fill="#490311" opacity=".42" d="M314 42Q374 132 285 248Q258 293 198 277L233 330L362 243V50Z"/>
