@@ -74,6 +74,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
 <main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Suit Up</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
 <defs>
+<linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#80c8fc"/><stop offset="1" stop-color="#82cbfc"/></linearGradient>
 <radialGradient id="fabric" cx=".38" cy=".33" r=".68"><stop stop-color="#ff4b50"/><stop offset=".43" stop-color="#e82035"/><stop offset=".76" stop-color="#bd0c24"/><stop offset="1" stop-color="#640b20"/></radialGradient>
 <linearGradient id="lens" x2=".8" y2=".85"><stop stop-color="#9dabb9"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e3e6e8"/></linearGradient>
 <path id="fit" d="M237 17C168 18 118 62 123 131Q126 161 141 194C151 226 166 250 185 272Q208 302 234 302C268 302 298 264 319 230Q338 205 341 183C343 154 350 126 345 96C338 54 293 16 237 17Z"/>
@@ -84,7 +85,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <linearGradient id="panel-blue" x2=".7" y2="1"><stop stop-color="#194579"/><stop offset=".45" stop-color="#1063a4"/><stop offset="1" stop-color="#081c42"/></linearGradient>
 <linearGradient id="band" x2="0" y2="1"><stop stop-color="#374050"/><stop offset=".32" stop-color="#101828"/><stop offset="1" stop-color="#050915"/></linearGradient>
 <pattern id="knit" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L2.5 2.5L5 0M0 5L2.5 2.5L5 5" fill="none" stroke="#190721" stroke-opacity=".18" stroke-width=".9"/></pattern>
-<path id="shoulders" d="M182 238L182 277L166 312C126 330 55 355 31 374Q11 389 -4 448V485H485V445Q469 392 452 376Q400 343 328 312L309 276V235Z"/>
+<path id="shoulders" d="M185 245L182 277L166 312C126 330 55 355 31 374Q11 389 -4 448V485H485V445Q469 392 452 376Q400 343 328 312L309 276L302 239Z"/>
 <clipPath id="suit-cut"><use href="#shoulders"/></clipPath>
 <path id="legs" d="M-7 -13L-19 -22L-21 -37L-15 -25L-4 -20ZM-8 -6L-27 -14L-32 -29L-31 -10L-9 1ZM-10 -1L-30 -5L-34 19L-26 2L-9 6ZM-10 6L-23 9L-23 32L-17 15L-7 12Z"/>
 <g id="arm-panel">
@@ -96,8 +97,8 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <path d="M111 369Q161 407 186 487" fill="none" stroke="#480e25" stroke-width="2.5"/>
 </g>
 </defs>
-<defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit"/><use href="#shoulders"/></clipPath></defs>
-<g id="armor-art" visibility="hidden"><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
+<defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit" transform="translate(35 38) scale(.855 .85)"/><use href="#shoulders"/></clipPath></defs>
+<g id="armor-art" visibility="hidden"><use href="#fit" fill="url(#sky)" stroke="url(#sky)" stroke-width="7"/><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
 <g clip-path="url(#suit-cut)">
 <path fill="#4c081b" opacity=".65" d="M172 227Q187 314 236 336Q307 309 320 277L314 215Z"/>
 <path d="M163 300Q229 373 329 299" fill="none" stroke="#810c22" stroke-width="6"/>
@@ -108,11 +109,11 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 </g>
 <use href="#arm-panel"/><use href="#arm-panel" transform="translate(488 0) scale(-1 1)"/>
 <use href="#shoulders" fill="url(#knit)"/>
-<g transform="translate(244 399)" fill="#080f1a"><use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
+<g transform="translate(244 421)" fill="#080f1a"><use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
 <path d="M-9 -18L-4 -24H4L9 -18V-11L15 -5V13L8 22H-8L-15 13V-5L-9 -11Z"/>
 <path fill="#303a46" d="M-7 -6L0 -9L7 -6L9 11L4 16H-4L-9 11Z"/><path fill="#131b26" d="M0 -9L8 -5L9 11L4 16H0Z"/>
 </g></g>
-<use href="#fit" fill="url(#fabric)" stroke="#180912" stroke-width="4"/>
+<g transform="translate(35 38) scale(.855 .85)"><use href="#fit" fill="url(#fabric)" stroke="#180912" stroke-width="4"/>
 <g clip-path="url(#cut)">
 <path fill="#490311" opacity=".42" d="M314 42Q374 132 285 248Q258 293 198 277L233 330L362 243V50Z"/>
 <path fill="#ffb6a8" opacity=".24" d="M188 26Q101 91 158 200Q178 269 233 300L190 287L109 181L116 51Z"/>
@@ -126,7 +127,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <use href="#visor" fill="url(#lens)" stroke="#bbb" stroke-width="2"/>
 <g id="lens-flare" opacity="0"><use href="#visor" fill="#5beaff" stroke="#62deff" stroke-width="16" filter="url(#visor-halo)"/><use href="#visor" fill="white" stroke="#d7fcff" stroke-width="5"/></g>
 
-</g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="none" stroke="#c1f4ff" stroke-width="2.5" stroke-linejoin="round" d=""/><use href="#armor-light" transform="translate(0 5)" opacity=".4" clip-path="url(#armor-outline)"/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
+</g></g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="none" stroke="#c1f4ff" stroke-width="2.5" stroke-linejoin="round" d=""/><use href="#armor-light" transform="translate(0 5)" opacity=".4" clip-path="url(#armor-outline)"/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
 <div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
 <p>I’m Zimu Yu (余自牧). I studied Statistics at Zhongnan University of Economics and Law (ZUEL). My interest in computational biology grew out of my background in probability theory and mathematical statistics.</p>
@@ -200,7 +201,9 @@ function setupSuit(){
   // The rim runs from the chin to the crown before closing around the bridge.
   const rim=[[234,310],[268,300],[299,271],[325,233],[343,190],[352,137],[350,88],[335,54],[306,29],[272,14],[236,10],[193,14],[156,33],[129,61],[117,95],[116,133],[128,178],[144,219],[166,260],[196,294]];
   function opening(p){
-    const points=[];
+    // Contract the opening with the hairline as the helmet closes.
+    const points=[],fit=Math.min(1,Math.max(0,(p-.285)/.29));
+    const sx=1-.145*fit,sy=1-.15*fit;
     for(let i=0;i<rim.length;i++){
       const [x,y]=rim[i],[xx,yy]=rim[(i+1)%rim.length];
       for(let j=0;j<9;j++){
@@ -210,7 +213,7 @@ function setupSuit(){
         const ripple=.026*Math.sin(k*6+p*12)+.014*Math.sin(k*14-p*9);
         const shrink=t+.45*ripple*Math.sin(Math.PI*t);
         const scale=1-shrink;
-        points.push((231+(x+(xx-x)*f-231)*scale).toFixed(1)+' '+(177+(y+(yy-y)*f-177)*scale).toFixed(1));
+        points.push((35*fit+sx*(231+(x+(xx-x)*f-231)*scale)).toFixed(1)+' '+(38*fit+sy*(177+(y+(yy-y)*f-177)*scale)).toFixed(1));
       }
     }
     return 'M'+points.join('L')+'Z';
@@ -223,7 +226,7 @@ function setupSuit(){
     }
     let area;
     if(progress<.45){
-      const reach=progress*345,span=progress*675,limit=Math.min(252,span);
+      const reach=progress*422,span=progress*675,limit=Math.min(252,span);
       const top=[],bottom=[];
       for(let i=0;i<=128;i++){
         const x=limit*(i/64-1),u=x+.047*reach+6*Math.sin(.026*reach+.035*x);
@@ -232,11 +235,11 @@ function setupSuit(){
         const stream=13*Math.sin(u*.077)+5*Math.sin(.175*u)+2*Math.sin(.72*u)+24*crest;
         // Fade the irregular edge into the jawline while the wave reaches the shoulders.
         const blend=Math.min(1,Math.max(0,(.28-progress)/.12));
-        const y=399-depth*reach-Math.min(1,reach/65)*depth*stream*blend;
+        const y=421-depth*reach-Math.min(1,reach/65)*depth*stream*blend;
         const px=(244+x).toFixed(1);
         if(progress<.285 || Math.abs(x)>139)top.push(px+' '+y.toFixed(1));
         else if(i===64)top.push('105 -10','383 -10');
-        bottom.push(px+' '+(399+depth*reach*(1.25+.17*Math.sin(.15*x)+.32*crest)).toFixed(1));
+        bottom.push(px+' '+(421+depth*reach*(1.25+.17*Math.sin(.15*x)+.32*crest)).toFixed(1));
       }
       area='M'+top.join('L')+'L'+bottom.reverse().join('L')+'Z';
       if(progress>=.285)area+=opening(progress);
