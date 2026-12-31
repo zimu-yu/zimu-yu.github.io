@@ -74,42 +74,58 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <header><nav><a href="#about" class="active">About Me</a><a href="#news">News</a><a href="#publications">Publications</a><a href="#experience">Research Experience</a><a href="#education">Education</a><a href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></nav></header>
 <main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Suit Up</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
 <defs>
-<radialGradient id="fabric" cx=".39" cy=".32" r=".72"><stop stop-color="#ff4333"/><stop offset=".49" stop-color="#e61212"/><stop offset=".79" stop-color="#ae0009"/><stop offset="1" stop-color="#56010e"/></radialGradient>
+<radialGradient id="fabric" cx=".38" cy=".33" r=".68"><stop stop-color="#ff4b50"/><stop offset=".43" stop-color="#e82035"/><stop offset=".76" stop-color="#bd0c24"/><stop offset="1" stop-color="#640b20"/></radialGradient>
 <linearGradient id="lens" x2=".8" y2=".85"><stop stop-color="#9dabb9"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e3e6e8"/></linearGradient>
 <path id="fit" d="M237 17C168 18 118 62 123 131Q126 161 141 194C151 226 166 250 185 272Q208 302 234 302C268 302 298 264 319 230Q338 205 341 183C343 154 350 126 345 96C338 54 293 16 237 17Z"/>
 <clipPath id="cut"><use href="#fit"/></clipPath>
 </defs>
 <defs>
-<linearGradient id="suit-red" x2=".12" y2="1"><stop stop-color="#570012"/><stop offset=".35" stop-color="#b50712"/><stop offset=".56" stop-color="#f6271b"/><stop offset="1" stop-color="#9b000e"/></linearGradient>
+<radialGradient id="suit-red" cx=".42" cy=".69" r=".67"><stop stop-color="#f02c3d"/><stop offset=".51" stop-color="#ce102a"/><stop offset=".82" stop-color="#990e28"/><stop offset="1" stop-color="#4c0b1e"/></radialGradient>
+<linearGradient id="panel-blue" x2=".7" y2="1"><stop stop-color="#194579"/><stop offset=".45" stop-color="#1063a4"/><stop offset="1" stop-color="#081c42"/></linearGradient>
+<linearGradient id="band" x2="0" y2="1"><stop stop-color="#374050"/><stop offset=".32" stop-color="#101828"/><stop offset="1" stop-color="#050915"/></linearGradient>
+<pattern id="knit" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 0L2.5 2.5L5 0M0 5L2.5 2.5L5 5" fill="none" stroke="#190721" stroke-opacity=".18" stroke-width=".9"/></pattern>
 <path id="shoulders" d="M182 238L182 277L166 312C126 330 55 355 31 374Q11 389 -4 448V485H485V445Q469 392 452 376Q400 343 328 312L309 276V235Z"/>
 <clipPath id="suit-cut"><use href="#shoulders"/></clipPath>
-<path id="legs" d="M-3 -8L-22 -24L-25 -49L-16 -27L1 -17ZM-5 -4L-32 -14L-43 -37L-37 -8L-4 3ZM-5 0L-37 8L-44 37L-31 14L-5 8ZM-3 6L-23 23L-26 50L-16 26L3 12Z"/>
+<path id="legs" d="M-7 -13L-19 -22L-21 -37L-15 -25L-4 -20ZM-8 -6L-27 -14L-32 -29L-31 -10L-9 1ZM-10 -1L-30 -5L-34 19L-26 2L-9 6ZM-10 6L-23 9L-23 32L-17 15L-7 12Z"/>
+<g id="arm-panel">
+<path d="M-8 411L93 361L116 369Q163 405 181 488H-8Z" fill="url(#panel-blue)"/>
+<path d="M100 370Q133 408 147 483L110 462L93 389L45 409Z" fill="#082b50"/>
+<path d="M-8 406L88 350L113 352L99 381L-8 425Z" fill="url(#band)"/>
+<path d="M22 401L95 367L107 352M103 380Q143 413 157 480" fill="none" stroke="#6485a4" stroke-width="2" opacity=".6"/>
+<path d="M105 370Q151 404 177 487" fill="none" stroke="#101421" stroke-width="7"/>
+<path d="M111 369Q161 407 186 487" fill="none" stroke="#480e25" stroke-width="2.5"/>
+</g>
 </defs>
 <defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit"/><use href="#shoulders"/></clipPath></defs>
 <g id="armor-art" visibility="hidden"><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
 <g clip-path="url(#suit-cut)">
-<path fill="#5c0012" opacity=".65" d="M174 253Q213 336 269 324L243 357L310 286V220ZM315 290Q312 327 427 395L476 474L505 392Z"/>
-<path fill="#0c2760" stroke="#100d19" stroke-width="6" d="M-5 389Q95 362 191 490H-5ZM489 392Q401 365 305 490H490Z"/>
-<path fill="#ffefe8" d="M183 263L179 318Q94 346 21 393L34 355L164 298Z"/>
-<g fill="none" stroke="#370719" stroke-width="3" opacity=".78">
-<path d="M233 297L244 401L245 490M195 268Q203 344 244 401Q286 339 289 263M166 309L244 401L332 306M118 327L244 401L382 331M60 353L244 401L436 354M81 402L244 401L409 404M142 439L244 401L350 438M188 487L244 401L299 486"/>
-<path d="M168 298Q185 319 213 317Q225 320 236 325Q250 315 276 315Q298 310 319 290M143 320Q175 326 189 336Q211 336 220 346Q231 344 239 352Q249 345 267 346Q282 333 304 337Q323 323 349 319M93 335Q137 338 163 354Q191 352 211 362Q225 359 232 376Q244 371 256 376Q266 363 282 362Q303 350 328 358Q355 335 398 336M33 377Q93 367 133 372Q145 389 160 401Q163 418 180 425Q198 424 220 438Q234 436 245 447Q257 437 269 438Q287 424 308 425Q330 416 331 403Q350 385 358 373Q408 357 461 384"/>
+<path fill="#4c081b" opacity=".65" d="M172 227Q187 314 236 336Q307 309 320 277L314 215Z"/>
+<path d="M163 300Q229 373 329 299" fill="none" stroke="#810c22" stroke-width="6"/>
+<path d="M166 306Q235 379 325 307" fill="none" stroke="#ff837e" stroke-width="2" opacity=".55"/>
+<g fill="none" stroke="#360e24" stroke-width="2.3" opacity=".66">
+<path d="M232 289L244 398V490M213 280Q213 310 204 350L184 485M192 271Q197 310 168 345L106 448M180 292Q154 336 65 375M264 282Q271 329 283 351L302 485M292 269Q286 311 318 344L382 449M308 279Q324 331 418 376"/>
+<path d="M177 277Q189 302 199 299Q207 316 216 312Q225 323 236 322Q253 323 271 310Q288 311 292 297L316 274M134 327Q161 337 177 332Q190 349 204 346Q217 358 239 356Q260 359 281 346Q300 348 312 335Q338 337 353 325M87 348Q127 367 160 358Q177 382 200 379Q219 391 243 389Q267 392 287 379Q309 381 327 360Q360 370 403 349M105 390Q130 400 142 391Q171 418 195 415Q221 425 244 423Q267 425 292 415Q319 418 346 391L375 394M140 435Q164 454 189 451Q214 461 244 458Q270 461 298 451Q324 454 345 435"/>
 </g>
-<g transform="translate(244 399) scale(1.1)" fill="#0b0914"><use href="#legs"/><use href="#legs" transform="scale(-1 1)"/><circle cy="-13" r="9"/><path d="M0 -9C-19 -7 -12 12 0 32C12 12 19 -7 0 -9Z"/></g>
-</g>
+<use href="#arm-panel"/><use href="#arm-panel" transform="translate(488 0) scale(-1 1)"/>
+<use href="#shoulders" fill="url(#knit)"/>
+<g transform="translate(244 399)" fill="#080f1a"><use href="#legs"/><use href="#legs" transform="scale(-1 1)"/>
+<path d="M-9 -18L-4 -24H4L9 -18V-11L15 -5V13L8 22H-8L-15 13V-5L-9 -11Z"/>
+<path fill="#303a46" d="M-7 -6L0 -9L7 -6L9 11L4 16H-4L-9 11Z"/><path fill="#131b26" d="M0 -9L8 -5L9 11L4 16H0Z"/>
+</g></g>
 <use href="#fit" fill="url(#fabric)" stroke="#180912" stroke-width="4"/>
 <g clip-path="url(#cut)">
 <path fill="#490311" opacity=".42" d="M314 42Q374 132 285 248Q258 293 198 277L233 330L362 243V50Z"/>
-<path fill="#fff" opacity=".85" d="M188 26Q101 91 158 200Q178 269 233 300L190 287L109 181L116 51Z"/>
-<g stroke="#310716" stroke-opacity=".72" fill="none" stroke-width="2.5">
+<path fill="#ffb6a8" opacity=".24" d="M188 26Q101 91 158 200Q178 269 233 300L190 287L109 181L116 51Z"/>
+<g stroke="#310716" stroke-opacity=".65" fill="none" stroke-width="2.1">
 <path d="M234 8Q220 105 229 190Q221 255 235 309M163 29Q177 118 229 190Q295 90 302 27M111 91Q196 147 229 190L348 86M127 188Q174 181 229 190Q291 180 352 179M142 242L229 190L330 238M177 291L229 190L286 294"/>
 <path d="M119 75Q156 66 167 51Q201 60 229 38Q264 58 295 51Q321 69 351 71M120 101Q151 100 180 91Q204 98 226 82Q256 97 281 88Q305 98 349 95M126 148Q144 140 166 131Q183 133 198 134Q211 135 226 124Q244 135 257 132Q274 131 290 135Q318 133 349 139M140 188Q155 209 175 222Q193 220 208 229Q219 225 226 230Q237 224 250 228Q270 218 292 220Q319 207 344 178M160 239Q177 235 194 256Q213 252 228 263Q244 252 265 255Q286 237 308 237M201 287Q218 283 231 290Q244 283 253 286"/>
 </g>
-<path fill="#100d16" d="M140 99C158 127 199 136 224 189C219 211 188 226 166 207C144 188 142 143 140 99ZM327 90C312 124 268 134 235 189C244 214 276 224 301 201C325 179 327 130 327 90Z"/>
-<defs><path id="visor" d="M153 130Q197 159 213 190C189 218 155 201 153 130ZM314 122Q267 157 247 189C272 216 311 199 314 122Z"/><filter id="visor-halo" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<use href="#fit" fill="url(#knit)"/>
+<path fill="#080d18" stroke="#2c2330" stroke-width="2" d="M145 108C164 129 205 137 223 183Q224 199 201 211C161 228 139 183 145 108ZM321 101C302 124 259 135 236 181Q233 197 259 209C298 226 327 176 321 101Z"/>
+<defs><path id="visor" d="M159 137Q193 151 211 184C205 206 159 216 159 137ZM307 130Q266 149 249 183C260 207 305 207 307 130Z"/><filter id="visor-halo" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
 <use href="#visor" fill="url(#lens)" stroke="#bbb" stroke-width="2"/>
 <g id="lens-flare" opacity="0"><use href="#visor" fill="#5beaff" stroke="#62deff" stroke-width="16" filter="url(#visor-halo)"/><use href="#visor" fill="white" stroke="#d7fcff" stroke-width="5"/></g>
-<path fill="none" stroke="white" stroke-width="4" d="M158 141Q161 187 181 196M309 134Q305 179 288 191"/>
+
 </g></g><path id="armor-light" clip-path="url(#armor-outline)" fill="none" stroke="#c1f4ff" stroke-width="2.5" stroke-linejoin="round" d=""/><use href="#armor-light" transform="translate(0 5)" opacity=".4" clip-path="url(#armor-outline)"/></svg></div><h1>Zimu Yu</h1><p>Research Assistant<br>Machine Learning for<br>Computational Biology</p><a class="email" href="mailto:yuzimu240@gmail.com">yuzimu240@gmail.com</a>
 <div class="social"><a href="https://scholar.google.com/citations?user=flDQAnMAAAAJ" title="Google Scholar" aria-label="Google Scholar">&#xe63b;</a><a href="https://github.com/zimu-yu" aria-label="GitHub" title="GitHub">&#xf09b;</a><a href="https://orcid.org/0009-0000-1906-036X" title="ORCID" aria-label="ORCID">&#xf8d2;</a><a class="cv" href="https://zimu-yu.github.io/files/Zimu_Yu_CV.pdf" target="_blank" rel="noopener">CV</a></div></aside>
 <div class="content"><section id="about"><h2>About Me</h2>
