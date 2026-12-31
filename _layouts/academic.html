@@ -75,9 +75,9 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <main><aside><div class="portrait"><img src="/images/Zimu_Yu.png" alt="Zimu Yu"><button id="mask-toggle" type="button" aria-pressed="false">Suit Up</button><svg class="hood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" aria-hidden="true">
 <defs>
 <linearGradient id="sky" x2=".2" y2="1"><stop stop-color="#80c8fc"/><stop offset="1" stop-color="#82cbfc"/></linearGradient>
-<radialGradient id="fabric" cx=".38" cy=".33" r=".68"><stop stop-color="#ff4b50"/><stop offset=".43" stop-color="#e82035"/><stop offset=".76" stop-color="#bd0c24"/><stop offset="1" stop-color="#640b20"/></radialGradient>
+<radialGradient id="fabric" cx=".38" cy=".33" r=".68"><stop stop-color="#eb2026"/><stop offset=".43" stop-color="#d60917"/><stop offset=".76" stop-color="#b90415"/><stop offset="1" stop-color="#640b20"/></radialGradient>
 <linearGradient id="lens" x2=".8" y2=".85"><stop stop-color="#9dabb9"/><stop offset=".52" stop-color="#fff"/><stop offset="1" stop-color="#e3e6e8"/></linearGradient>
-<path id="fit" d="M235 17C166 17 124 59 124 124C122 174 133 203 152 233Q170 266 197 287Q235 318 271 287Q296 268 315 235C337 200 346 165 345 121C344 54 301 17 235 17Z"/>
+<path id="fit" d="M196 0C88 0 16 58 5 153C-1 203 -1 285 10 327C17 358 53 427 74 463C98 504 132 540 162 554Q174 560 196 560Q218 560 230 554C260 540 294 504 318 463C339 427 375 358 382 327C393 285 393 203 387 153C376 58 304 0 196 0Z"/>
 <path id="hairline" d="M237 17C168 18 118 62 123 131Q126 161 141 194C151 226 166 250 185 272Q208 302 234 302C268 302 298 264 319 230Q338 205 341 183C343 154 350 126 345 96C338 54 293 16 237 17Z"/>
 <clipPath id="cut"><use href="#fit"/></clipPath>
 </defs>
@@ -98,7 +98,7 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <path d="M111 369Q161 407 186 487" fill="none" stroke="#480e25" stroke-width="2.5"/>
 </g>
 </defs>
-<defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit" transform="translate(20 6) scale(.925 1)"/><use href="#shoulders"/></clipPath></defs>
+<defs><clipPath id="armor-reveal"><path id="armor-front" d=""/></clipPath><clipPath id="armor-outline"><use href="#fit" transform="translate(144.04 22) scale(.51)"/><use href="#shoulders"/></clipPath></defs>
 <g id="armor-art" visibility="hidden"><use href="#hairline" fill="url(#sky)" stroke="url(#sky)" stroke-width="7"/><use href="#shoulders" stroke="#150d1b" stroke-width="4" fill="url(#suit-red)"/>
 <g clip-path="url(#suit-cut)">
 <path fill="#4c081b" opacity=".65" d="M172 227Q187 314 236 336Q307 309 320 277L314 215Z"/>
@@ -114,17 +114,21 @@ canvas{--edge:max(38px,calc(50vw - 570px));mask-image:linear-gradient(to left,bl
 <path d="M-9 -18L-4 -24H4L9 -18V-11L15 -5V13L8 22H-8L-15 13V-5L-9 -11Z"/>
 <path fill="#303a46" d="M-7 -6L0 -9L7 -6L9 11L4 16H-4L-9 11Z"/><path fill="#131b26" d="M0 -9L8 -5L9 11L4 16H0Z"/>
 </g></g>
-<g transform="translate(20 6) scale(.925 1)"><use href="#fit" fill="url(#fabric)" stroke="#180912" stroke-width="4"/>
+<g transform="translate(144.04 22) scale(.51)"><path fill="#170914" d="M79 467Q196 583 313 467Q259 579 196 579Q133 579 79 467Z"/><use href="#fit" fill="url(#fabric)" stroke="#200914" stroke-width="7"/>
 <g clip-path="url(#cut)">
-<path fill="#490311" opacity=".42" d="M314 42Q374 132 285 248Q258 293 198 277L233 330L362 243V50Z"/>
-<path fill="#fff5ed" opacity=".67" d="M192 21Q124 54 132 139Q135 204 189 272Q211 295 239 302L200 312L105 224V41Z"/>
-<g stroke="#310716" stroke-opacity=".65" fill="none" stroke-width="2.1">
-<path d="M235 8L233 175Q232 255 235 309M163 29Q177 118 233 175Q295 90 302 27M111 91Q196 147 233 175L348 86M127 188Q174 181 233 175Q291 180 352 179M142 242L233 175L330 238M177 291L233 175L286 294"/>
-<path d="M119 75Q156 66 167 51Q201 60 229 38Q264 58 295 51Q321 69 351 71M120 101Q151 100 180 91Q204 98 226 82Q256 97 281 88Q305 98 349 95M126 148Q144 140 166 131Q183 133 198 134Q211 135 226 124Q244 135 257 132Q274 131 290 135Q318 133 349 139M140 188Q155 209 175 222Q193 220 208 229Q219 225 226 230Q237 224 250 228Q270 218 292 220Q319 207 344 178M160 239Q177 235 194 256Q213 252 228 263Q244 252 265 255Q286 237 308 237M201 287Q218 283 231 290Q244 283 253 286"/>
-</g>
-<use href="#fit" fill="url(#knit)"/>
-<path fill="#090b12" stroke="#181724" stroke-width="2" d="M136 89C150 117 200 126 225 174Q194 224 156 195C131 175 127 125 136 89ZM333 86C319 115 266 127 242 174Q272 223 311 193C335 174 342 124 333 86Z"/>
-<defs><path id="visor" d="M143 121Q189 140 214 175C199 195 174 201 156 181Q139 161 143 121ZM324 118Q279 138 253 175C269 196 293 199 310 181Q327 158 324 118Z"/><filter id="visor-halo" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+<path fill="#54000c" opacity=".45" d="M167 0Q61 60 149 230L88 285Q61 444 201 560L-14 543V-3Z"/>
+<path fill="#510511" opacity=".44" d="M370 71Q425 355 239 522L177 563L406 558V64Z"/>
+<use href="#fit" fill="url(#knit)" opacity=".32"/>
+<g stroke="#410712" stroke-width="4" fill="none" stroke-opacity=".76">
+<path d="M196 0V308"/>
+<path id="half-net" d="M61 27Q101 195 196 308L0 190M196 308L10 369M196 308Q162 373 147 513L139 544M2 154L78 88Q151 77 196 44M120 195Q164 222 196 175M152 248Q177 277 196 249M55 424Q122 445 147 513L196 515M39 355Q125 375 161 432L196 432M80 340Q149 346 178 375L196 375M183 332L196 336"/>
+<use href="#half-net" transform="translate(392 0) scale(-1 1)"/></g>
+<path fill="#fff7f4" opacity=".9" d="M129 6Q5 59 14 248C20 378 102 537 204 558L105 586L-34 354V30Z"/>
+<g id="eye-left"><path fill="#070911" d="M22 140C50 192 112 195 180 307Q123 395 55 365C5 340 0 224 22 140Z"/>
+<path fill="#424750" d="M27 175Q49 198 93 218L33 201Q23 297 55 343Q13 307 27 175Z"/>
+<path fill="#bcc4c9" d="M42 323Q81 381 139 335Q78 390 42 323Z"/></g>
+<use href="#eye-left" transform="translate(392 0) scale(-1 1)"/>
+<defs><path id="visor" d="M34 215Q106 236 160 314C99 382 16 346 34 215ZM358 215Q286 236 232 314C293 382 376 346 358 215Z"/><filter id="visor-halo" x="-50%" y="-80%" width="200%" height="260%"><feGaussianBlur stdDeviation="9"/></filter></defs>
 <use href="#visor" fill="url(#lens)" stroke="#bbb" stroke-width="2"/>
 <g id="lens-flare" opacity="0"><use href="#visor" fill="#5beaff" stroke="#62deff" stroke-width="16" filter="url(#visor-halo)"/><use href="#visor" fill="white" stroke="#d7fcff" stroke-width="5"/></g>
 
@@ -204,7 +208,7 @@ function setupSuit(){
   function opening(p){
     // Contract the opening with the hairline as the helmet closes.
     const points=[],fit=Math.min(1,Math.max(0,(p-.285)/.29));
-    const sx=1-.075*fit;
+    const sx=1-.087*fit;
     for(let i=0;i<rim.length;i++){
       const [x,y]=rim[i],[xx,yy]=rim[(i+1)%rim.length];
       for(let j=0;j<9;j++){
@@ -214,7 +218,7 @@ function setupSuit(){
         const ripple=.026*Math.sin(k*6+p*12)+.014*Math.sin(k*14-p*9);
         const shrink=t+.45*ripple*Math.sin(Math.PI*t);
         const scale=1-shrink;
-        points.push((20*fit+sx*(231+(x+(xx-x)*f-231)*scale)).toFixed(1)+' '+(6*fit+(177+(y+(yy-y)*f-177)*scale)).toFixed(1));
+        points.push(((231+13*fit)+sx*(x+(xx-x)*f-231)*scale).toFixed(1)+' '+(177+5*fit+(y+(yy-y)*f-177)*scale).toFixed(1));
       }
     }
     return 'M'+points.join('L')+'Z';
